@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SehrliMaktab — mavzuga mos taqdimot rejalash va PowerPoint faylini yaratish vositasi.">
+  <title>SehrliMaktab — Taqdimot yaratuvchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>Sehrli<span class="brand-light">Maktab</span></span></a>
+      <div class="workspace-label">ISH MAYDONI</div>
+      <button class="nav-item active"><span>▤</span> Taqdimot yaratish</button>
+      <button class="nav-item" id="examplesNav"><span>▧</span> Namunalar</button>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✧</span><strong>G‘oyangizni taqdimotga aylantiring</strong><p>Mavzuni yozing, reja tuzing va PowerPoint faylini yuklab oling.</p></div>
+        <div class="profile"><div class="avatar">SM</div><div><strong>Mehmon</strong><small>Bepul ish maydoni</small></div><span class="dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Ish maydoni <span>/</span> <strong>Yangi taqdimot</strong></div>
+        <div class="top-actions"><span class="status-dot"></span><span>Demo rejim</span><button class="top-button" id="resetBtn">Yangidan boshlash</button></div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span>✦</span> TAQDIMOT STUDIYASI</div>
+        <h1>G‘oyangizni <span>taqdimotga</span><br>aylantiring.</h1>
+        <p class="hero-copy">Mavzuni kiriting. SehrliMaktab sizga tartibli reja va yuklab olinadigan PowerPoint tayyorlaydi.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="form-panel">
+          <div class="panel-heading"><div><span class="step">01</span><h2>Taqdimot tafsilotlari</h2></div><span class="required">* Majburiy</span></div>
+          <label for="topic">Taqdimot mavzusi <b>*</b></label>
+          <textarea id="topic" rows="3" placeholder="Masalan: Amir Temur davlati va uning jahon tarixidagi o‘rni"></textarea>
+          <div class="field-row">
+            <div class="field"><label for="language">Taqdimot tili</label><select id="language"><option value="uz">O‘zbek tili</option><option value="en">English</option><option value="ru">Русский</option></select></div>
+            <div class="field"><label for="audience">Kimlar uchun?</label><select id="audience"><option value="school">Maktab o‘quvchilari</option><option value="university">Universitet talabalari</option><option value="general">Umumiy auditoriya</option><option value="business">Biznes / ish</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="slideCount">Slaydlar soni</label><select id="slideCount"><option>6</option><option selected>8</option><option>10</option><option>12</option><option>15</option></select></div>
+            <div class="field"><label for="style">Dizayn uslubi</label><select id="style"><option value="modern">Zamonaviy minimal</option><option value="academic">Akademik</option><option value="bold">Yorqin va kreativ</option></select></div>
+          </div>
+          <label for="notes">Qo‘shimcha talablar <span class="optional">Ixtiyoriy</span></label>
+          <input id="notes" type="text" placeholder="Masalan: aniq sanalar, misollar va xulosa bo‘lsin">
+          <button class="generate-button" id="generateBtn"><span>✦</span> Taqdimot rejasini yaratish <span class="arrow">→</span></button>
+          <p class="privacy-note">Demo versiya: ma’lumotlaringiz ushbu sahifada qayta ishlanadi.</p>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-head"><div><span class="step">02</span><h2>Natija oynasi</h2></div><span class="preview-tag" id="previewTag">KUTILMOQDA</span></div>
+          <div class="empty-state" id="emptyState"><div class="empty-art"><div class="art-sheet"><i></i><i></i><i></i><b>✦</b></div><div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div></div><h3>Hali taqdimot yo‘q</h3><p>Mavzuni kiriting va “Taqdimot rejasini yaratish” tugmasini bosing. Slaydlar shu yerda ko‘rinadi.</p></div>
+          <div id="result" class="result hidden">
+            <div class="result-title"><div><small>TAQDIMOT REJASI</small><h3 id="resultTopic"></h3></div><span id="resultCount"></span></div>
+            <div id="slidesList" class="slides-list"></div>
+            <button class="download-button" id="downloadBtn">↓ <span>PowerPoint (.pptx) yuklab olish</span></button>
+            <p class="export-note">Fayl PowerPoint formatida yaratiladi. Slayd matnlari demo shablon asosida tuziladi.</p>
+          </div>
+        </div>
+      </section>
+      <footer>© 2026 SehrliMaktab <span>•</span> Taqdimot studiyasi <span class="footer-right">Dastlabki demo versiya</span></footer>
+    </main>
+  </div>
+</body>
+</html>
