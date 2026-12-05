@@ -1,47 +1,17 @@
-# SehrliMaktab AI
+# SehrliMaktab — Taqdimot studiyasi
 
-A polished AI-powered presentation studio with a slide editor and editable PowerPoint export.
+This repository currently contains the original lightweight browser-based presentation prototype.
 
-## What is included
+## Existing site
 
-- React + Vite frontend with responsive dashboard and presentation editor.
-- Uzbek, English, and Russian generation settings.
-- Multi-step AI generation using the OpenAI Responses API and structured output.
-- Optional hosted web research and AI slide-image generation.
-- Local project saving in the browser.
-- Editable PPTX export and print-to-PDF workflow.
-- Demo mode for previewing the editor without an API key.
+The root `index.html`, `app.js`, and `style.css` are published through GitHub Pages. Open the repository's **Settings → Pages** and choose **GitHub Actions** as the deployment source.
 
-## Run locally
+## New AI presentation studio
 
-Requirements: Node.js 20 or newer.
+The expanded React + Express AI Studio has been prepared as a separate source package in this ChatGPT conversation. It includes the editor, local project saving, editable PPTX export, demo mode, and optional server-side OpenAI integration.
 
-1. Download and extract the source package.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env`.
-4. Add your OpenAI key to the backend-only `OPENAI_API_KEY` variable.
-5. Run `npm run dev`.
-6. Open the local Vite URL printed in the terminal.
+The new source package is not yet unpacked into this repository. Its backend must be deployed separately from GitHub Pages before live AI generation can work.
 
-Without a key, the app remains available in clearly labelled demo mode. Demo text is not live research or AI output.
+## Security
 
-## GitHub Pages
-
-The repository workflow decodes the checked-in source bundle, installs dependencies, builds the Vite frontend, and deploys `dist/`.
-
-For live AI features, deploy `server/index.js` separately to a Node-compatible host and set the GitHub Actions secret `VITE_API_BASE_URL` to the backend HTTPS origin. On the backend, set `OPENAI_API_KEY` and `FRONTEND_ORIGIN`.
-
-**Never put `OPENAI_API_KEY` in frontend code or in a `VITE_*` variable.** GitHub Pages is static hosting and cannot run the private Express API.
-
-## API
-
-- `GET /api/health`
-- `GET /api/status`
-- `POST /api/generate`
-- `POST /api/image`
-
-## Known scope
-
-Projects are stored locally in the current browser profile. This first release does not include cloud accounts or cross-device sync. The built-in in-memory API rate limiter is suitable only for a small single-instance deployment; use shared storage for a larger production service.
-
-See `SECURITY.md` for secret-handling notes.
+Never put an OpenAI API key in frontend code, a `VITE_*` variable, or a public repository.
