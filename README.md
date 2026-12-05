@@ -7,9 +7,9 @@ Open `index.html` in a modern browser. An internet connection is needed to load 
 
 ## Publish with GitHub Pages
 1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then Save.
-4. Wait for GitHub Pages to publish the site.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open the **Actions** tab and check that the `Deploy to GitHub Pages` workflow completes successfully.
+4. The site will then be available at `https://pyrunofficial.github.io/testsite1/`.
 
 ## Current demo features
 - Presentation topic, language, audience, slide count, and visual style inputs.
