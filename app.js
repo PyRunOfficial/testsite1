@@ -123,7 +123,7 @@ function buildSlides(topic, count, lang, notes) {
     en:[["Comparison and alternative views","Compare the topic with related ideas and consider different perspectives.","State the criteria used for comparison."],["A short applied analysis","Choose one case and analyze it using the concepts introduced.","Separate evidence, observation, and interpretation."],["Questions for discussion","Present open questions that invite evidence-based discussion.","Choose questions that do not have simplistic answers."]],
     ru:[["Сравнение и альтернативные взгляды","Сравните тему с близкими явлениями и рассмотрите разные точки зрения.","Чётко обозначьте критерии сравнения."],["Краткий практический анализ","Выберите один пример и проанализируйте его с помощью изученных понятий.","Разделяйте факты, наблюдения и выводы."],["Вопросы для обсуждения","Представьте открытые вопросы для содержательной дискуссии.","Выбирайте вопросы, требующие аргументов."]]
   };
-  const themes = sourceThemes.concat(extraThemes[lang]).slice(0, total - 2);
+  const themes = sourceThemes.concat(extraThemes[lang], pack ? genericThemes[lang] : []).filter((item,index,array)=>array.findIndex(other=>other[0]===item[0])===index).slice(0, total - 2);
   const cover = lang==="en" ? "A structured, topic-focused presentation" : lang==="ru" ? "Структурированная тематическая презентация" : "Mavzu bo‘yicha tizimli taqdimot";
   const slides = [{title:topic,body:cover,type:"cover",group:lang==="en"?"OVERVIEW":lang==="ru"?"ОБЗОР":"UMUMIY KO‘RINISH",bullets:[]}];
   themes.forEach((item,index) => {
