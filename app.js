@@ -40,23 +40,24 @@ const copy = {
 
 function buildSlides(topic, count, lang, notes) {
   const t = copy[lang];
-  const names = lang === "en"
-    ? ["Title", "Overview", "Background", "Key concepts", "Main aspects", "Examples", "Significance", "Analysis", "Conclusion", "Sources"]
-    : lang === "ru"
-      ? ["Титульный слайд", "План", "Предпосылки", "Основные понятия", "Ключевые аспекты", "Примеры", "Значение темы", "Анализ", "Выводы", "Источники"]
-      : ["Kirish", "Reja", "Kontekst va kelib chiqish", "Asosiy tushunchalar", "Muhim jihatlar", "Misollar va dalillar", "Ahamiyati va ta’siri", "Tahlil", "Xulosa", "Manbalar"];
-  const desc = [t.intro, t.context, t.context, t.core, t.detail, t.example, t.impact, t.analysis, t.conclusion, t.sources];
+  const sectionNames = {
+    uz: ["Mavzuga kirish", "Tarixiy shakllanishi", "Asosiy tushunchalar", "Tarkibi va tuzilishi", "Rivojlanish bosqichlari", "Amaliy misollar", "Afzalliklari", "Muammolar va cheklovlar", "Bugungi kundagi ahamiyati", "Kelajak istiqbollari", "Tahliliy qarash"],
+    en: ["Introduction", "Historical background", "Key concepts", "Structure and components", "Development stages", "Practical examples", "Advantages", "Challenges and limitations", "Present-day relevance", "Future outlook", "Critical analysis"],
+    ru: ["Введение в тему", "Исторические предпосылки", "Основные понятия", "Структура и компоненты", "Этапы развития", "Практические примеры", "Преимущества", "Проблемы и ограничения", "Актуальность сегодня", "Перспективы будущего", "Аналитический обзор"]
+  };
+  const descriptions = [t.intro, t.context, t.core, t.detail, t.analysis, t.example, t.impact, t.analysis, t.impact, t.analysis, t.core];
   const total = Math.max(6, Math.min(15, count));
-  const slides = [{title:topic, body:lang==="en"?"A focused presentation":lang==="ru"?"Тематическая презентация":"Mavzuga bag‘ishlangan taqdimot", type:"cover"}];
-  const middleCount = total - 2;
-  for (let i=0;i<middleCount;i++) {
-    const idx = Math.min(i, 7);
-    slides.push({title:names[idx+1] || names[7], body:desc[idx+1] || t.analysis, type:"content"});
+  const coverText = lang === "en" ? "A focused presentation" : lang === "ru" ? "Тематическая презентация" : "Mavzuga bag‘ishlangan taqdimot";
+  const slides = [{title:topic, body:coverText, type:"cover"}];
+  const includeSources = total >= 8;
+  const interiorCount = total - 2 - (includeSources ? 1 : 0);
+  for (let i = 0; i < interiorCount; i++) {
+    const index = Math.min(i, sectionNames[lang].length - 1);
+    slides.push({title:sectionNames[lang][index], body:descriptions[index], type:"content"});
   }
-  slides.push({title:names[8],body:t.conclusion,type:"closing"});
-  if (total >= 10) slides[slides.length-1] = {title:names[9],body:t.sources,type:"content"}, slides.push({title:names[8],body:t.conclusion,type:"closing"});
-  if (slides.length > total) slides.length = total;
-  if (notes.trim()) slides[Math.min(2,slides.length-2)].body += " " + notes.trim();
+  if (includeSources) slides.push({title:lang === "en" ? "Further reading" : lang === "ru" ? "Источники и литература" : "Manbalar va adabiyotlar", body:t.sources, type:"content"});
+  slides.push({title:lang === "en" ? "Conclusion" : lang === "ru" ? "Выводы" : "Xulosa", body:t.conclusion, type:"closing"});
+  if (notes.trim() && slides.length > 2) slides[1].body += " " + notes.trim();
   return slides;
 }
 
