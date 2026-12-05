@@ -118,7 +118,12 @@ function buildSlides(topic, count, lang, notes) {
   const normalized = " " + topic.toLowerCase() + " ";
   const pack = topicPacks.find(p => p.keys.some(k => normalized.includes(k)));
   const sourceThemes = pack ? pack.themes : genericThemes[lang];
-  const themes = sourceThemes.slice(0, Math.min(sourceThemes.length, total - 2));
+  const extraThemes = {
+    uz:[["Taqqoslash va muqobil qarashlar","Mavzuga turli nuqtai nazarlardan qarash va o‘xshash hodisalar bilan taqqoslash.","Taqqoslash mezonlarini aniq belgilang."],["Kichik amaliy tahlil","Bitta vaziyat yoki misolni tanlab, mavzudagi tushunchalar orqali tahlil qiling.","Misol, kuzatuv va xulosani bir-biridan ajrating."],["Muhim savollar va muhokama","Mavzu bo‘yicha ochiq savollar va auditoriya bilan muhokama qilish mumkin bo‘lgan jihatlar.","Javobi dalil talab qiladigan savollarni tanlang."]],
+    en:[["Comparison and alternative views","Compare the topic with related ideas and consider different perspectives.","State the criteria used for comparison."],["A short applied analysis","Choose one case and analyze it using the concepts introduced.","Separate evidence, observation, and interpretation."],["Questions for discussion","Present open questions that invite evidence-based discussion.","Choose questions that do not have simplistic answers."]],
+    ru:[["Сравнение и альтернативные взгляды","Сравните тему с близкими явлениями и рассмотрите разные точки зрения.","Чётко обозначьте критерии сравнения."],["Краткий практический анализ","Выберите один пример и проанализируйте его с помощью изученных понятий.","Разделяйте факты, наблюдения и выводы."],["Вопросы для обсуждения","Представьте открытые вопросы для содержательной дискуссии.","Выбирайте вопросы, требующие аргументов."]]
+  };
+  const themes = sourceThemes.concat(extraThemes[lang]).slice(0, total - 2);
   const cover = lang==="en" ? "A structured, topic-focused presentation" : lang==="ru" ? "Структурированная тематическая презентация" : "Mavzu bo‘yicha tizimli taqdimot";
   const slides = [{title:topic,body:cover,type:"cover",group:lang==="en"?"OVERVIEW":lang==="ru"?"ОБЗОР":"UMUMIY KO‘RINISH",bullets:[]}];
   themes.forEach((item,index) => {
