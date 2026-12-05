@@ -93,10 +93,10 @@ $("generateBtn").addEventListener("click", () => {
 });
 
 $("downloadBtn").addEventListener("click", async () => {
-  if (!currentSlides.length || typeof pptxgen === "undefined") {
+  if (!currentSlides.length || typeof PptxGenJS === "undefined") {
     alert("PowerPoint kutubxonasi yuklanmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring."); return;
   }
-  const pptx = new pptxgen();
+  const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
   pptx.author = "SehrliMaktab";
   pptx.subject = currentTopic;
